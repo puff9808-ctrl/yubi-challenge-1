@@ -237,6 +237,11 @@ class BondEngineTests(unittest.TestCase):
 		payload = json.loads(first)
 		zero = next(result for result in payload["results"] if result["bond_id"] == "ZERO-2Y")
 		self.assertEqual([flow["coupon"] for flow in zero["schedule"]], ["0", "0", "0"])
+		self.assertLess(Decimal(payload["price_elasticity"]["arc_estimate"]), 0)
+		fit = payload["price_elasticity"]["log_log_fit"]
+		self.assertEqual(fit["observations"], 3)
+		self.assertLess(Decimal(fit["elasticity"]), 0)
+		self.assertEqual(len(fit["confidence_interval_95_normal_approx"]), 2)
 
 
 if __name__ == "__main__":

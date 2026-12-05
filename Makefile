@@ -9,7 +9,7 @@ run:
 deps:
 	$(PYTHON) -m pip install -r requirements.lock
 
-test: deps
+test:
 	PYTHONPATH=src $(PYTHON) -m unittest discover -s tests -v
 
 benchmark:

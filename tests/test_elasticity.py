@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 
 from yubi_bond.elasticity import (DemandObservation, arc_price_elasticity,
-								  load_demand_observations)
+								  fit_log_log_elasticity, load_demand_observations)
 
 
 class PriceElasticityTests(unittest.TestCase):
@@ -21,6 +21,11 @@ class PriceElasticityTests(unittest.TestCase):
 		path = Path(__file__).parents[1] / "data" / "sample_demand.csv"
 		observations = load_demand_observations(path)
 		self.assertEqual(len(observations), 3)
+		fit = fit_log_log_elasticity(observations)
+		self.assertEqual(fit["observations"], 3)
+		self.assertLess(fit["elasticity"], 0)
+		self.assertLess(fit["confidence_interval_95_normal_approx"][0],
+					fit["confidence_interval_95_normal_approx"][1])
 		self.assertEqual(arc_price_elasticity(observations[0], observations[1]),
 					 Decimal("-1.105263157894736842105263158"))
 		with tempfile.TemporaryDirectory() as directory:
@@ -38,6 +43,10 @@ class PriceElasticityTests(unittest.TestCase):
 		second = DemandObservation(Decimal("100"), Decimal("900"))
 		with self.assertRaisesRegex(ValueError, "distinct prices"):
 			arc_price_elasticity(first, second)
+		with self.assertRaisesRegex(ValueError, "at least three"):
+			fit_log_log_elasticity((first, second))
+		with self.assertRaisesRegex(ValueError, "distinct prices"):
+			fit_log_log_elasticity((first, second, DemandObservation(Decimal("100"), Decimal("800"))))
 		with tempfile.TemporaryDirectory() as directory:
 			path = Path(directory) / "one-observation.json"
 			path.write_text(json.dumps({"observations": [{"price": "100", "quantity": "1000"}]}),

@@ -3,6 +3,7 @@
   "settlement_date": "2026-12-01",
   "curve_file": "data/sample_curve.json",
   "quotes_file": "data/sample_quotes.csv",
+  "demand_file": "data/sample_demand.csv",
   "bonds": [
     {
       "bond_id": "DEMO-7Y",

@@ -9,6 +9,7 @@ from pathlib import Path
 from .calendar import HolidayCalendar, load_calendar_json
 from .curves import (clean_price_from_curve, curve_from_data, dirty_price_from_curve,
 					 load_curve_csv, load_curve_json)
+from .elasticity import arc_price_elasticity, fit_log_log_elasticity, load_demand_observations
 from .market_data import load_quotes
 from .models import Bond
 from .pricing import accrued_interest, clean_price, dirty_price
@@ -132,7 +133,22 @@ def evaluate(input_data: dict, *, workers: int = 1) -> dict:
 	else:
 		with Pool(processes=workers) as pool:
 			results = pool.map(_evaluate_bond, tasks)
-	return {"valuation_date": valuation_date.isoformat(), "settlement_date": settlement.isoformat(), "results": results}
+	output = {"valuation_date": valuation_date.isoformat(), "settlement_date": settlement.isoformat(),
+			  "results": results}
+	if "demand_file" in input_data:
+		observations = load_demand_observations(input_data["demand_file"])
+		arc = arc_price_elasticity(observations[0], observations[1])
+		fit = fit_log_log_elasticity(observations)
+		output["price_elasticity"] = {
+			"method": "signed midpoint arc between first two observations",
+			"arc_estimate": str(arc),
+			"log_log_fit": {
+				"elasticity": str(fit["elasticity"]),
+				"confidence_interval_95_normal_approx": [str(value) for value in fit["confidence_interval_95_normal_approx"]],
+				"observations": fit["observations"],
+			},
+		}
+	return output
 
 
 def main() -> int:

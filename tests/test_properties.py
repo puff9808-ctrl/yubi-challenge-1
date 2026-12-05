@@ -4,7 +4,10 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from hypothesis import assume, given, settings, strategies as st
+try:
+	from hypothesis import assume, given, settings, strategies as st
+except ImportError:
+	raise unittest.SkipTest("hypothesis not installed; install it with `make deps` to run property tests")
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 
