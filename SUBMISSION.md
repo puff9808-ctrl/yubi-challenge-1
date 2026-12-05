@@ -3,7 +3,7 @@
 Candidate Name: Not provided (fill before final submission)<br>
 Institution & Roll Identifier: Not provided (fill before final submission)<br>
 GitHub Repository Link: https://github.com/puff9808-ctrl/yubi-challenge-1<br>
-Target Commit Hash: [fill after implementation commit]
+Target Commit Hash: d86d06eca5766a935b34c8eb39f81215349467f2 (implementation and benchmark)
 
 ## 1. Problem Definition
 Compute deterministic bond cash flows, accrued interest, clean/dirty prices from yield, yield from dirty price, and standard interest-rate risk measures using explicit conventions and dates.
