@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools==78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yubi-bond-engine"
+version = "0.1.0"
+description = "Deterministic Decimal bond pricing reference engine"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest==8.3.4", "hypothesis==6.123.17"]
+fast = ["numpy==2.3.5"]
+
+[project.scripts]
+yubi-bond = "yubi_bond.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,12 @@
+# Runtime uses only the Python 3.12.8 standard library.
+# Exact test/build dependencies, including test-tool transitive dependencies.
+attrs==24.3.0
+colorama==0.4.6
+hypothesis==6.123.17
+iniconfig==2.0.0
+numpy==2.3.5
+packaging==24.2
+pluggy==1.5.0
+pytest==8.3.4
+setuptools==78.1.1
+sortedcontainers==2.4.0

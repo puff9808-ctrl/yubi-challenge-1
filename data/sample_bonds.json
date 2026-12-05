@@ -1,0 +1,32 @@
+{
+  "valuation_date": "2026-12-01",
+  "settlement_date": "2026-12-01",
+  "curve_file": "data/sample_curve.json",
+  "quotes_file": "data/sample_quotes.csv",
+  "bonds": [
+    {
+      "bond_id": "DEMO-5Y",
+      "face": "100",
+      "coupon_rate": "0.05",
+      "frequency": "semiannual",
+      "issue_date": "2024-12-01",
+      "first_coupon_date": "2025-06-01",
+      "maturity_date": "2031-12-01",
+      "day_count": "ACT/ACT ISDA",
+      "redemption": "100",
+      "yield": "0.05"
+    },
+    {
+      "bond_id": "ZERO-2Y",
+      "face": "100",
+      "coupon_rate": "0",
+      "frequency": "annual",
+      "issue_date": "2025-12-01",
+      "first_coupon_date": "2026-12-01",
+      "maturity_date": "2028-12-01",
+      "day_count": "ACT/365F",
+      "redemption": "100",
+      "yield": "0.04"
+    }
+  ]
+}

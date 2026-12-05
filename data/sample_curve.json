@@ -1,0 +1,9 @@
+{
+  "as_of": "2026-12-01",
+  "points": [
+    {"maturity": "2027-06-01", "zero_rate": "0.04"},
+    {"maturity": "2028-12-01", "zero_rate": "0.041"},
+    {"maturity": "2030-12-01", "zero_rate": "0.043"},
+    {"maturity": "2031-12-01", "zero_rate": "0.044"}
+  ]
+}

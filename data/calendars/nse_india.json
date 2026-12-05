@@ -1,0 +1,5 @@
+{
+  "calendar_id": "IN_NSE",
+  "holidays": [],
+  "notice": "Schema template only; populate with authoritative, year-specific NSE holidays before use."
+}
