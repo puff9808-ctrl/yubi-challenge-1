@@ -1,8 +1,8 @@
 # Problem 1 — High-Precision Bond Pricing Engine
 
 Candidate Name: Gowtham Naik<br>
-Institution: [enter institution]<br>
-Roll Number: [enter roll number]<br>
+Institution: VIT-AP University<br>
+Roll Number: 23BCE20179<br>
 GitHub Repository Link: https://github.com/puff9808-ctrl/yubi-challenge-1<br>
 Final commit SHA: see final submission message
 
