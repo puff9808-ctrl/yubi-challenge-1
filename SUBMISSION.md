@@ -1,9 +1,10 @@
 # Problem 1 — High-Precision Bond Pricing Engine
 
-Candidate Name: Not provided (fill before final submission)<br>
-Institution & Roll Identifier: Not provided (fill before final submission)<br>
+Candidate Name: Gowtham Naik<br>
+Institution: [enter institution]<br>
+Roll Number: [enter roll number]<br>
 GitHub Repository Link: https://github.com/puff9808-ctrl/yubi-challenge-1<br>
-Target Commit Hash: d86d06eca5766a935b34c8eb39f81215349467f2 (implementation and benchmark)
+Final commit SHA: see final submission message
 
 ## 1. Problem Definition
 Compute deterministic bond cash flows, accrued interest, clean/dirty prices from yield, yield from dirty price, and standard interest-rate risk measures using explicit conventions and dates.
@@ -21,7 +22,7 @@ Yield cash flows are discounted as `Σ CF_i / (1 + y/f)^(f*t_i)`. Six day-count 
 Tests cover par pricing, yield-price round trips, Hypothesis monotonicity, finite-difference risk, accrual/principal reconciliation, day counts, stubs, negative/zero/high yields, malformed terms, and deterministic output. Elasticity tests verify the midpoint formula and reject invalid/unidentifiable data. CLI portfolio pricing supports optional multiprocessing; ordered results remain byte-identical to serial output.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-Windows 11-10.0.26200 / AMD64 Family 25 Model 68 Stepping 1 / Python 3.14.7; command `python benchmarks/run_benchmark.py --count 100000 --workers 4`; seed 20261205, 100,000 fixed-rate bullets, five-year maturity, mixed frequencies/day counts/business-day conventions, synthetic holidays. Schedule: 4,153.12 bonds/s, p50/p95/p99 132.6/683.9/743.6 µs. Decimal price: 1,139.88 bonds/s, 87.729s. NumPy price: 1,929.76 bonds/s, 51.820s, 1.6930x; max absolute price error 6.308907508145E-13. Four-worker yield inversion: 1,006.03 bonds/s, 99.400s, p50/p95/p99 2,110.5/15,432.3/16,545.0 µs; round-trip max yield error 3.51061344854731E-15. The measured stages totaled 263.027s. This is the completed 100k benchmark on Windows/Python 3.14.7, not inside the pinned container. Docker is unavailable here, so Python 3.12.8 container validation remains outstanding. A separate 1,000-bond run measured cold-cache serial yield at 297.78 bonds/s (3.358s) versus four workers at 775.99 bonds/s (1.289s, 2.61x). Benchmark output includes OS, CPU, interpreter, seed, p50/p95/p99, throughput, and round-trip error. The reviewer-reported 120 bonds/s implies about 13.9 minutes for 100k serial inversions alone; the measured four-worker run was 99.400s on this different Windows machine, so neither result should be substituted for a target deployment measurement.
+Windows 11-10.0.26200 / AMD64 Family 25 Model 68 Stepping 1 / Python 3.14.7; command `python benchmarks/run_benchmark.py --count 100000 --workers 4`; seed 20261205, 100,000 fixed-rate bullets, five-year maturity, mixed frequencies/day counts/business-day conventions, synthetic holidays. Schedule: 4,153.12 bonds/s, p50/p95/p99 132.6/683.9/743.6 µs. Decimal price: 1,139.88 bonds/s, 87.729s. NumPy price: 1,929.76 bonds/s, 51.820s, 1.6930x; max absolute price error 6.308907508145E-13. Four-worker yield inversion: 1,006.03 bonds/s, 99.400s, p50/p95/p99 2,110.5/15,432.3/16,545.0 µs; round-trip max yield error 3.51061344854731E-15. The measured stages totaled 263.027s. This is the completed 100k benchmark on Windows/Python 3.14.7, not inside the pinned container. Docker is unavailable here, so Python 3.12.8 container validation remains outstanding. A separate 1,000-bond run measured cold-cache serial yield at 297.78 bonds/s (3.358s) versus four workers at 775.99 bonds/s (1.289s, 2.61x). Benchmark output includes OS, CPU, interpreter, seed, p50/p95/p99, throughput, and round-trip error.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 Decimal exponentiation remains the pricing cost; the former solver loop also repeated schedule access and day-count calculations. It now precomputes each future cash flow and its exponent once per bond. At 10x load, batch bonds across processes (benchmark worker counts first), reuse immutable prepared cash flows, and only then consider a compiled/vectorized discount kernel validated against Decimal. Multiprocessing overhead can erase gains for small batches. Floating spreads may be negative; the model applies supplied reference rate plus spread without an implicit floor, so the caller must provide floor conventions if required.

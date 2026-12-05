@@ -1,11 +1,16 @@
-.PHONY: run test benchmark
+PYTHON ?= $(shell command -v python3 2>/dev/null || command -v python)
+
+.PHONY: run test benchmark deps
 
 run:
-	python -m compileall -q src
-	python -c "import runpy, sys; sys.path.insert(0, 'src'); sys.argv = ['yubi-bond', 'data/sample_bonds.json']; runpy.run_module('yubi_bond.cli', run_name='__main__')"
+	$(PYTHON) -m compileall -q src
+	PYTHONPATH=src $(PYTHON) -m yubi_bond.cli data/sample_bonds.json
 
-test:
-	python -m unittest discover -s tests -v
+deps:
+	$(PYTHON) -m pip install -r requirements.lock
+
+test: deps
+	PYTHONPATH=src $(PYTHON) -m unittest discover -s tests -v
 
 benchmark:
-	python benchmarks/run_benchmark.py --count 100000
+	PYTHONPATH=src $(PYTHON) benchmarks/run_benchmark.py --count 100000

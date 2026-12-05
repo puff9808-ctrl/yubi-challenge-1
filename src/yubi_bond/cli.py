@@ -66,7 +66,8 @@ def _evaluate_bond(task: tuple) -> dict:
 					  "accrual_end": flow.accrual_end.isoformat(),
 					  "reference_start": flow.reference_start.isoformat(),
 					  "reference_end": flow.reference_end.isoformat(),
-					  "payment_date": flow.payment_date.isoformat(), "coupon": str(flow.coupon),
+					  "payment_date": flow.payment_date.isoformat(),
+					  "coupon": str(flow.coupon.normalize()),
 					  "principal": str(flow.principal),
 					  "ex_coupon_date": flow.ex_coupon_date.isoformat() if flow.ex_coupon_date else None}
 					 for flow in flows],

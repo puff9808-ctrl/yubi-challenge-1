@@ -234,6 +234,9 @@ class BondEngineTests(unittest.TestCase):
 								  check=True, capture_output=True).stdout
 		self.assertEqual(first, second)
 		self.assertEqual(first, parallel)
+		payload = json.loads(first)
+		zero = next(result for result in payload["results"] if result["bond_id"] == "ZERO-2Y")
+		self.assertEqual([flow["coupon"] for flow in zero["schedule"]], ["0", "0", "0"])
 
 
 if __name__ == "__main__":

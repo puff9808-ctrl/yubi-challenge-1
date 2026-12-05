@@ -12,7 +12,7 @@ The runtime pricing path uses Python's standard library only. Dependency/test ve
 
 From the repository root, run **`make run`**. For a containerized run, execute `docker build -t yubi . && docker run yubi` (or use `docker run --rm yubi` to remove the stopped container). The Makefile adds `src` to the module path for the sample command, without requiring an editable install. The Docker image pins Python 3.12.8 and NumPy 2.3.5 for optional benchmark execution.
 
-Tests: `make test` (standard-library `unittest` plus a Hypothesis monotonicity property test). Test/build dependencies, including transitive dependencies, are pinned in `requirements.lock`. The seeded portfolio benchmark defaults to 100k bonds; `python benchmarks/run_benchmark.py --count 1000 --workers 2` compares parallel yield inversion on two worker processes against `--workers 1`. Inside Docker, run `docker run --rm yubi python benchmarks/run_benchmark.py --count 1000 --workers 2`.
+Tests: `make test` installs exact test/build dependencies from `requirements.lock` and runs the standard-library `unittest` suite, including a Hypothesis monotonicity property. To install dependencies separately, use `make deps`. The seeded portfolio benchmark defaults to 100k bonds; `python benchmarks/run_benchmark.py --count 1000 --workers 2` compares parallel yield inversion on two worker processes against `--workers 1`. Inside Docker, run `docker run --rm yubi python -m unittest discover -s tests` for tests, or `docker run --rm yubi python benchmarks/run_benchmark.py --count 1000 --workers 2` for a benchmark.
 
 ## Financial conventions and limitations
 
