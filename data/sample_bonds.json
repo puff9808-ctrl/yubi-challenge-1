@@ -5,7 +5,7 @@
   "quotes_file": "data/sample_quotes.csv",
   "bonds": [
     {
-      "bond_id": "DEMO-5Y",
+      "bond_id": "DEMO-7Y",
       "face": "100",
       "coupon_rate": "0.05",
       "frequency": "semiannual",

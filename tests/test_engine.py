@@ -160,6 +160,10 @@ class BondEngineTests(unittest.TestCase):
 		self.assertEqual([flow.coupon for flow in flows], [Decimal("2.527777777777777777777777778"),
 											  Decimal("3.066666666666666666666666667"),
 											  Decimal("3.519444444444444444444444445")])
+		negative_spread = Bond("FLOAT-NEG-SPREAD", Decimal("100"), Decimal("-0.01"), "semiannual",
+							date(2024, 1, 1), date(2024, 7, 1), date(2025, 1, 1), "ACT/360",
+							instrument_type="floating", reference_rates=(Decimal("0.04"), Decimal("0.05")))
+		self.assertGreater(generate_schedule(negative_spread)[0].coupon, 0)
 
 	def test_day_count_known_values_and_additivity(self):
 		a, b, c = date(2023, 12, 31), date(2024, 1, 1), date(2024, 2, 1)
@@ -210,6 +214,9 @@ class BondEngineTests(unittest.TestCase):
 		with self.assertRaisesRegex(ValueError, "unsupported frequency"):
 			Bond("BAD-FREQ", Decimal("100"), Decimal("0.05"), "weekly", date(2024, 1, 1),
 				 date(2024, 7, 1), date(2026, 1, 1))
+		with self.assertRaisesRegex(ValueError, "fixed coupon_rate must be non-negative"):
+			Bond("NEG-FIXED", Decimal("100"), Decimal("-0.01"), "annual", date(2024, 1, 1),
+				 date(2025, 1, 1), date(2026, 1, 1))
 
 	def test_settlement_at_maturity_is_rejected(self):
 		with self.assertRaisesRegex(ValueError, "before maturity"):
@@ -223,7 +230,10 @@ class BondEngineTests(unittest.TestCase):
 		command = [sys.executable, "-m", "yubi_bond.cli", str(root / "data" / "sample_bonds.json")]
 		first = subprocess.run(command, cwd=root, env=env, check=True, capture_output=True).stdout
 		second = subprocess.run(command, cwd=root, env=env, check=True, capture_output=True).stdout
+		parallel = subprocess.run(command + ["--workers", "2"], cwd=root, env=env,
+								  check=True, capture_output=True).stdout
 		self.assertEqual(first, second)
+		self.assertEqual(first, parallel)
 
 
 if __name__ == "__main__":

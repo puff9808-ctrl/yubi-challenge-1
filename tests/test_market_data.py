@@ -14,7 +14,7 @@ class MarketDataTests(unittest.TestCase):
 	def test_csv_quotes_are_loaded_and_sorted(self):
 		path = Path(__file__).parents[1] / "data" / "sample_quotes.csv"
 		quotes = load_quotes(path, date(2026, 12, 1))
-		self.assertEqual([quote.bond_id for quote in quotes], ["DEMO-5Y", "ZERO-2Y"])
+		self.assertEqual([quote.bond_id for quote in quotes], ["DEMO-7Y", "ZERO-2Y"])
 
 	def test_json_quote_loader_and_bad_prices(self):
 		with tempfile.TemporaryDirectory() as directory:

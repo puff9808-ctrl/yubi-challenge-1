@@ -1,4 +1,4 @@
-.PHONY: run test
+.PHONY: run test benchmark
 
 run:
 	python -m compileall -q src
@@ -6,3 +6,6 @@ run:
 
 test:
 	python -m unittest discover -s tests -v
+
+benchmark:
+	python benchmarks/run_benchmark.py --count 100000

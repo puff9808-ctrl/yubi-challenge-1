@@ -33,10 +33,10 @@ class Bond:
 			raise ValueError("bond monetary values and rates must be finite Decimals")
 		if self.face <= 0 or self.redemption <= 0:
 			raise ValueError("face and redemption must be positive")
-		if self.coupon_rate < 0:
-			raise ValueError("coupon_rate/spread must be non-negative")
 		if self.instrument_type not in {"fixed", "floating"}:
 			raise ValueError("instrument_type must be fixed or floating")
+		if self.instrument_type == "fixed" and self.coupon_rate < 0:
+			raise ValueError("fixed coupon_rate must be non-negative")
 		if self.instrument_type == "fixed" and self.reference_rates:
 			raise ValueError("reference rates are only valid for floating instruments")
 		if self.instrument_type == "floating" and not self.reference_rates:
